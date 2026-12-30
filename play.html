@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta charset="utf-8"><!--iphone--><meta name="apple-mobile-web-app-title" content="Stormpost"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>
+/* iPhone: sound starts only when a finger is lifted, comes back after a call, and plays with the ring switch off; no zoom by accident */
+(()=>{const C=window.AudioContext||window.webkitAudioContext,all=[];if(C){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const W=class extends C{constructor(...a){super(...a);this._off=false;all.push(this)}suspend(){this._off=true;return super.suspend()}resume(){this._off=false;return super.resume()}};window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;
+const go=()=>{for(const a of all)if(!a._off&&a.state!=='running'&&a.state!=='closed'){const p=C.prototype.resume.call(a);p&&p.catch&&p.catch(()=>{})}};for(const n of['touchend','click','keydown'])addEventListener(n,go,true);window.__snd=all}
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})})()</script><!--/iphone-->
+		<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 		<title>Stormpost</title>
 		<style>
 html, body, #canvas {
